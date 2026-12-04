@@ -31,7 +31,9 @@ ELIGIBLE_MAX_VISITS = 25000
 BREAKOUT_TARGET = 100000
 GATE = 0.88
 THRESHOLD = 0.03
-CAPS = (2, 4, 8)
+# Viral cap is 10, not 8: when a week has >10 breakouts the nDCG denominator
+# is already maxed at 10 terms, so picks 9-10 can only add gain, never dilute.
+CAPS = (2, 4, 10)
 
 
 def median(xs):
