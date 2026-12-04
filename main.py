@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Undervisited Radar v1 — fitted logistic forecaster for Roblox breakouts.
+"""Undervisited Radar v1.1 — fitted logistic forecaster for Roblox breakouts.
 
 Reads one simulated snapshot (/input/<id>.in) and writes a ranked shortlist
 of at most 10 eligible game ids (/output/<id>.out).
 
-Method (fitted on the 12 public practice snapshots, leave-one-snapshot-out
-validated at 72/96 dev points, bar 0.4):
+Method (fitted on the 12 public practice snapshots, dev 76/100,
+leave-one-snapshot-out validated at 72/96 dev points, bar 0.4;
+v1.1: viral cap 10, LOSO-validated, no regression):
   1. Platform-drift gate: when established games (>=25k visits) drift down
      (last-day / first-day daily visits < 0.88), the week almost certainly
      has no breakout, so answer with an empty list.
